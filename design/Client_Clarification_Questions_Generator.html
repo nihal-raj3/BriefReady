@@ -1,0 +1,439 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady — Client Clarification Questions Generator</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f1cc735979f3d54===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F6',
+        'light-on-background': '#1C1B1A',
+        'light-surface': '#FDF8F6',
+        'light-surface-dim': '#DDD9D7',
+        'light-surface-bright': '#FDF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F1',
+        'light-surface-container': '#F2EDEB',
+        'light-surface-container-high': '#ECE7E5',
+        'light-surface-container-highest': '#E6E1E0',
+        'light-on-surface': '#1C1B1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#32302F',
+        'light-inverse-on-surface': '#F5F0EE',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141312',
+        'dark-on-background': '#E6E1E0',
+        'dark-surface': '#141312',
+        'dark-surface-dim': '#141312',
+        'dark-surface-bright': '#3A3938',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1C1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363433',
+        'dark-on-surface': '#E6E1E0',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E6E1E0',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface">
+
+    <!-- Top Header -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">BriefReady</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Client Questions Generator</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Turn unclear wording and missing decisions into prioritised, client-ready clarification questions.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">verified_user</span>
+            <span>Decision-first questions</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Source Context Strip -->
+      <section aria-label="Source request summary" class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-3xl">
+          <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Active client request</span>
+          <p class="font-body text-body-md text-dark-on-surface text-pretty" data-design-text-token="body-md">
+            &#34;Build a modern e-commerce website quickly with payment integration. I will provide the logo, but you can arrange the rest.&#34;
+          </p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md tabular-nums" data-design-text-token="label-md">3 Unclear</span>
+          <span class="px-3 py-1 rounded-full bg-dark-error-container text-dark-on-error-container font-label text-label-md tabular-nums" data-design-text-token="label-md">6 Missing</span>
+        </div>
+      </section>
+
+      <!-- Two-Column Generator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Column: Prioritised Questions Builder -->
+        <section aria-labelledby="questions-builder-heading" class="lg:col-span-7 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h1 id="questions-builder-heading" class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">
+                Prioritised clarification questions
+              </h1>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Select which questions to include in your client message. Ordered by impact on scope, timeline, and cost.
+              </p>
+            </div>
+          </div>
+
+          <!-- Priority Filter Pills -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filter by priority">
+              <button type="button" data-filter="all" class="filter-btn px-3 py-1 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">All (6)</span>
+              </button>
+              <button type="button" data-filter="High" class="filter-btn px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high cursor-pointer">
+                <span data-design-text-token="label-md">High priority (3)</span>
+              </button>
+              <button type="button" data-filter="Medium" class="filter-btn px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high cursor-pointer">
+                <span data-design-text-token="label-md">Medium priority (3)</span>
+              </button>
+            </div>
+            <span id="selected-count" class="font-label text-label-md text-dark-secondary tabular-nums" data-design-text-token="label-md">6 selected</span>
+          </div>
+
+          <!-- Questions List -->
+          <div id="generator-questions-list" class="flex flex-col gap-gutter-sm">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Add Custom Question -->
+          <form id="add-question-form" class="pt-gutter-md border-t border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <label for="custom-question-input" class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">
+              Add a custom question
+            </label>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm">
+              <input id="custom-question-input" type="text" placeholder="e.g., Will you need multi-currency checkout or shipping zones?" class="flex-1 min-w-0 rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-md py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+              <select id="custom-question-priority" aria-label="Question priority" class="rounded bg-dark-surface-container-low border border-dark-outline-variant px-3 py-2 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+                <option value="High">High priority</option>
+                <option value="Medium">Medium priority</option>
+              </select>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-body text-label-lg hover:bg-dark-surface-container-low cursor-pointer shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Add</span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Right Column: Client-Ready Message Preview -->
+        <aside aria-labelledby="message-preview-heading" class="lg:col-span-5 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md sticky top-24">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-md">
+            <h2 id="message-preview-heading" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+              Client-ready message
+            </h2>
+            <!-- Format Switcher -->
+            <div role="tablist" aria-label="Message format" class="inline-flex items-center gap-1 p-1 rounded bg-dark-surface-container border border-dark-outline-variant">
+              <button type="button" role="tab" data-format="email" aria-selected="true" class="format-tab px-3 py-1 rounded-sm bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-md border border-dark-outline-variant cursor-pointer">
+                <span data-design-text-token="label-md">Email draft</span>
+              </button>
+              <button type="button" role="tab" data-format="bullets" aria-selected="false" class="format-tab px-3 py-1 rounded-sm text-dark-on-surface-variant font-body text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Bullet list</span>
+              </button>
+            </div>
+          </div>
+
+          <textarea id="message-preview-box" rows="14" class="w-full rounded bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none"></textarea>
+
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Editable before sending
+            </span>
+            <!-- COMPONENT: button-with-icon -->
+            <button id="copy-message-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              <span id="copy-msg-label" data-design-text-token="label-lg">Copy message</span>
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Responsible Design Footer -->
+      <footer class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">shield</span>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Human-in-the-loop: Review and tailor questions before sending to your client. BriefReady never sends messages automatically.
+          </p>
+        </div>
+        <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">
+          No external messaging integrations · Local browser draft only
+        </span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        { id: 1, priority: 'High', source: 'Unclear: "quickly"', question: 'Could you share the target launch date or required delivery deadline?', selected: true },
+        { id: 2, priority: 'High', source: 'Missing: Scope size', question: 'How many pages and products should the initial website include?', selected: true },
+        { id: 3, priority: 'High', source: 'Unclear: "payment integration"', question: 'Which payment provider and payment methods should be supported (e.g., Stripe, PayPal, Razorpay)?', selected: true },
+        { id: 4, priority: 'Medium', source: 'Unclear: "modern"', question: 'Could you share two or three websites that reflect the design style you have in mind?', selected: true },
+        { id: 5, priority: 'Medium', source: 'Unclear: "you can arrange the rest"', question: 'Besides the logo, which content and assets will you provide, and which should the developer prepare?', selected: true },
+        { id: 6, priority: 'Medium', source: 'Missing: Infrastructure', question: 'Who will arrange the domain, hosting and deployment?', selected: true }
+      ];
+
+      let activeFilter = 'all';
+      let activeFormat = 'email';
+
+      const listEl = document.getElementById('generator-questions-list');
+      const previewEl = document.getElementById('message-preview-box');
+      const selectedCountEl = document.getElementById('selected-count');
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderPreview() {
+        const picked = questions.filter(q => q.selected);
+        selectedCountEl.textContent = picked.length + ' selected';
+        if (picked.length === 0) {
+          previewEl.value = 'Select at least one clarification question on the left to generate a client message.';
+          return;
+        }
+        const numbered = picked.map((q, i) => `${i + 1}. ${q.question}`).join('\n');
+        if (activeFormat === 'email') {
+          previewEl.value =
+            'Hi there,\n\n' +
+            'Thanks for sharing your e-commerce website request. Before I prepare an accurate timeline and scope, could you clarify a few quick details?\n\n' +
+            numbered +
+            '\n\nOnce these are confirmed, I can share a clear project brief and delivery plan.\n\nBest regards,';
+        } else {
+          previewEl.value = numbered;
+        }
+      }
+
+      function renderQuestions() {
+        const visible = activeFilter === 'all' ? questions : questions.filter(q => q.priority === activeFilter);
+        listEl.innerHTML = visible.map(q => {
+          const prioClass = q.priority === 'High'
+            ? 'bg-dark-error-container text-dark-on-error-container'
+            : 'bg-warning-container text-on-warning-container';
+          return `
+            <label class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-center gap-gutter-sm cursor-pointer hover:bg-dark-surface-container-lowest transition-colors duration-state-change">
+              <input type="checkbox" data-q-id="${q.id}" ${q.selected ? 'checked' : ''} class="rounded border-dark-outline text-dark-primary focus:ring-dark-primary shrink-0">
+              <div class="flex-1 flex flex-col gap-1">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-on-surface-variant">${escapeHtml(q.source)}</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full ${prioClass}">${escapeHtml(q.priority)} priority</span>
+                </div>
+                <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface">${escapeHtml(q.question)}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const id = Number(e.target.getAttribute('data-q-id'));
+            const item = questions.find(x => x.id === id);
+            if (item) item.selected = e.target.checked;
+            renderPreview();
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const active = b === btn;
+            if (active) {
+              b.className = 'filter-btn px-3 py-1 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md cursor-pointer';
+            } else {
+              b.className = 'filter-btn px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high cursor-pointer';
+            }
+          });
+          renderQuestions();
+        });
+      });
+
+      document.querySelectorAll('.format-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeFormat = tab.getAttribute('data-format');
+          document.querySelectorAll('.format-tab').forEach(t => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.className = sel
+              ? 'format-tab px-3 py-1 rounded-sm bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-md border border-dark-outline-variant cursor-pointer'
+              : 'format-tab px-3 py-1 rounded-sm text-dark-on-surface-variant font-body text-label-md cursor-pointer';
+          });
+          renderPreview();
+        });
+      });
+
+      document.getElementById('add-question-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('custom-question-input');
+        const prio = document.getElementById('custom-question-priority').value;
+        const text = input.value.trim();
+        if (!text) return;
+        questions.push({
+          id: Date.now(),
+          priority: prio,
+          source: 'Custom question',
+          question: text,
+          selected: true
+        });
+        input.value = '';
+        renderQuestions();
+        renderPreview();
+      });
+
+      document.getElementById('copy-message-btn').addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(previewEl.value).catch(() => {});
+        }
+        const lbl = document.getElementById('copy-msg-label');
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy message'; }, 1500);
+      });
+
+      renderQuestions();
+      renderPreview();
+    })();
+  </script>
+
+
+</body></html>

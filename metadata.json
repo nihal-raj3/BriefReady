@@ -1,0 +1,6 @@
+{
+  "name": "BriefReady 2100",
+  "description": "Evidence-first AI project brief reviewer, scope clarification assistant, digital twin, and client question generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

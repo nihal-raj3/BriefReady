@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady — Scope Assistant Chatbot</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f1cc735979f3d54===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F6',
+        'light-on-background': '#1C1B1A',
+        'light-surface': '#FDF8F6',
+        'light-surface-dim': '#DDD9D7',
+        'light-surface-bright': '#FDF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F1',
+        'light-surface-container': '#F2EDEB',
+        'light-surface-container-high': '#ECE7E5',
+        'light-surface-container-highest': '#E6E1E0',
+        'light-on-surface': '#1C1B1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#32302F',
+        'light-inverse-on-surface': '#F5F0EE',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141312',
+        'dark-on-background': '#E6E1E0',
+        'dark-surface': '#141312',
+        'dark-surface-dim': '#141312',
+        'dark-surface-bright': '#3A3938',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1C1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363433',
+        'dark-on-surface': '#E6E1E0',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E6E1E0',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface">
+
+    <!-- Top Header -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">BriefReady</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">Scope Assistant</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Ask questions about your active project brief without inventing unconfirmed requirements.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">verified_user</span>
+            <span>Evidence-grounded AI</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left Sidebar: Active Brief Context & Quick Prompts -->
+        <aside aria-label="Active brief context" class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Active request context</h2>
+              <span id="sidebar-unresolved" class="font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">9 unresolved</span>
+            </div>
+
+            <!-- Preset Switcher -->
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-preset="ecommerce" class="preset-btn px-2.5 py-1 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">E-commerce</span>
+              </button>
+              <button type="button" data-preset="portfolio" class="preset-btn px-2.5 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high cursor-pointer">
+                <span data-design-text-token="label-md">Portfolio</span>
+              </button>
+              <button type="button" data-preset="booking" class="preset-btn px-2.5 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high cursor-pointer">
+                <span data-design-text-token="label-md">Booking App</span>
+              </button>
+            </div>
+
+            <p id="active-request-quote" class="font-body text-body-sm text-dark-on-surface bg-dark-surface-container-low border border-dark-outline-variant rounded p-gutter-sm text-pretty" data-design-text-token="body-sm">
+              &#34;Build a modern e-commerce website quickly with payment integration. I will provide the logo, but you can arrange the rest.&#34;
+            </p>
+            <div class="grid grid-cols-3 gap-gutter-xs pt-1">
+              <div id="pill-confirmed" class="rounded bg-dark-secondary-container text-dark-on-secondary-container px-2 py-1 text-center font-label text-label-md tabular-nums" data-design-text-token="label-md">3 Confirmed</div>
+              <div id="pill-unclear" class="rounded bg-warning-container text-on-warning-container px-2 py-1 text-center font-label text-label-md tabular-nums" data-design-text-token="label-md">3 Unclear</div>
+              <div id="pill-missing" class="rounded bg-dark-error-container text-dark-on-error-container px-2 py-1 text-center font-label text-label-md tabular-nums" data-design-text-token="label-md">6 Missing</div>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Suggested prompts</h2>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Click a prompt to inspect risks, clarify vague terms, or generate client-ready messages.
+            </p>
+            <div class="flex flex-col gap-gutter-xs">
+              <button type="button" data-prompt="Why is &#34;modern&#34; marked Unclear?" class="quick-prompt flex items-center justify-between gap-2 text-left rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-2 font-body text-body-sm text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-primary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="body-sm">Why is &#34;modern&#34; marked Unclear?</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-prompt="Draft a polite follow-up for missing items" class="quick-prompt flex items-center justify-between gap-2 text-left rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-2 font-body text-body-sm text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-primary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="body-sm">Draft a polite follow-up for missing items</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-prompt="What should I ask about payment integration?" class="quick-prompt flex items-center justify-between gap-2 text-left rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-2 font-body text-body-sm text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-primary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="body-sm">What should I ask about payment integration?</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-prompt="Can I estimate a deadline from &#34;quickly&#34;?" class="quick-prompt flex items-center justify-between gap-2 text-left rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-2 font-body text-body-sm text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-primary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="body-sm">Can I estimate a deadline from &#34;quickly&#34;?</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-on-surface-variant shrink-0" aria-hidden="true">arrow_forward</span>
+              </button>
+              <button type="button" data-prompt="Client replied: Launch by May 15 using Stripe" class="quick-prompt flex items-center justify-between gap-2 text-left rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-sm py-2 font-body text-body-sm text-dark-on-surface hover:bg-dark-surface-container hover:border-dark-secondary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="body-sm">Simulate client reply: &#34;Launch May 15, Stripe&#34;</span>
+                <span class="material-symbols-outlined text-[16px] text-dark-secondary shrink-0" aria-hidden="true">play_arrow</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Panel: Chatbot Conversation -->
+        <section aria-labelledby="chat-heading" class="lg:col-span-8 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col">
+          <header class="px-gutter-lg py-gutter-md border-b border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-8 h-8 rounded bg-dark-surface-variant text-dark-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_toy</span>
+              </div>
+              <div class="flex flex-col">
+                <h1 id="chat-heading" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">
+                  Scope clarification assistant
+                </h1>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <div role="tablist" aria-label="Assistant mode" class="inline-flex items-center gap-1 p-1 rounded bg-dark-surface-container border border-dark-outline-variant">
+                <button type="button" role="tab" data-mode="review" aria-selected="true" class="mode-tab px-2.5 py-1 rounded-sm bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-md border border-dark-outline-variant cursor-pointer">
+                  <span data-design-text-token="label-md">Scope review</span>
+                </button>
+                <button type="button" role="tab" data-mode="client" aria-selected="false" class="mode-tab px-2.5 py-1 rounded-sm text-dark-on-surface-variant font-body text-label-md cursor-pointer">
+                  <span data-design-text-token="label-md">Client message</span>
+                </button>
+              </div>
+              <button id="copy-thread-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-dark-surface-container-lowest border border-dark-outline-variant font-label text-label-md text-dark-on-surface hover:bg-dark-surface-container-low cursor-pointer">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                <span id="copy-thread-label" data-design-text-token="label-md">Copy summary</span>
+              </button>
+              <button id="clear-chat-btn" type="button" class="font-label text-label-md text-dark-on-surface-variant underline hover:text-dark-primary cursor-pointer">
+                <span data-design-text-token="label-md">Reset</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Chat Thread -->
+          <div id="chat-messages" class="p-gutter-lg flex flex-col gap-gutter-md min-h-[440px]">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Chat Composer -->
+          <form id="chat-form" class="p-gutter-md border-t border-dark-outline-variant bg-dark-surface-container-low flex items-center gap-gutter-sm rounded-b-md">
+            <label for="chat-input" class="sr-only">Ask the Scope Assistant</label>
+            <input id="chat-input" type="text" placeholder="Ask about unclear phrases, missing scope, or paste a client reply..." class="flex-1 min-w-0 rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-2.5 font-body text-body-md text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">
+            <!-- COMPONENT: button-primary -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer shrink-0">
+              <span data-design-text-token="label-lg">Send</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- Responsible Design Footer -->
+      <footer class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[18px] text-dark-on-surface-variant" aria-hidden="true">shield</span>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            No-assumption rule: The assistant only references stated phrases and never invents deadlines, prices, or client approvals.
+          </p>
+        </div>
+        <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">
+          Human review required · Local session only
+        </span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PRESETS = {
+        ecommerce: {
+          quote: '"Build a modern e-commerce website quickly with payment integration. I will provide the logo, but you can arrange the rest."',
+          confirmed: 3, unclear: 3, missing: 6
+        },
+        portfolio: {
+          quote: '"Need a clean portfolio site for our architecture studio with a contact form and mobile support."',
+          confirmed: 3, unclear: 1, missing: 4
+        },
+        booking: {
+          quote: '"Create a simple salon booking app with user accounts and reminders ASAP."',
+          confirmed: 3, unclear: 3, missing: 3
+        }
+      };
+
+      const INITIAL_MESSAGES = [
+        {
+          role: 'assistant',
+          text: 'I have reviewed your active request. Ask me about any Confirmed, Unclear, or Missing item, simulate a client reply, or switch to Client message mode to draft a polished follow-up.',
+          evidence: '3 Confirmed · 3 Unclear · 6 Missing'
+        },
+        {
+          role: 'user',
+          text: 'What is the biggest risk if I start building right now?'
+        },
+        {
+          role: 'assistant',
+          text: 'Two phrases create immediate scope risk: "quickly" (no target date) and "you can arrange the rest" (unclear whether you are responsible for product photography, copywriting, and hosting). In addition, page count, product count, and payment provider are Missing. Clarifying these before quoting prevents unpaid rework.',
+          evidence: 'Quotes: "quickly", "you can arrange the rest"'
+        }
+      ];
+
+      let activePreset = 'ecommerce';
+      let activeMode = 'review';
+      let counts = { ...PRESETS.ecommerce };
+      let messages = JSON.parse(JSON.stringify(INITIAL_MESSAGES));
+
+      const chatMessagesEl = document.getElementById('chat-messages');
+      const chatInputEl = document.getElementById('chat-input');
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderContext() {
+        document.getElementById('active-request-quote').textContent = counts.quote;
+        document.getElementById('pill-confirmed').textContent = counts.confirmed + ' Confirmed';
+        document.getElementById('pill-unclear').textContent = counts.unclear + ' Unclear';
+        document.getElementById('pill-missing').textContent = counts.missing + ' Missing';
+        document.getElementById('sidebar-unresolved').textContent = (counts.unclear + counts.missing) + ' unresolved';
+      }
+
+      function getAssistantReply(prompt) {
+        const p = prompt.toLowerCase();
+        if (p.includes('client replied') || p.includes('may 15') || p.includes('stripe')) {
+          counts.confirmed = Math.min(12, counts.confirmed + 2);
+          counts.unclear = Math.max(0, counts.unclear - 2);
+          renderContext();
+          return {
+            text: 'Updated brief status! Moving "Launch by May 15" (Deadline) and "Stripe" (Payment provider) to Confirmed. Remaining open decisions: page count, product catalogue size, and content/hosting ownership.',
+            evidence: 'Updated: +2 Confirmed'
+          };
+        }
+        if (activeMode === 'client') {
+          return {
+            text: 'Hi there,\n\nThanks for sharing your project details! Before I lock in the timeline and quote, could you confirm:\n1. Your target launch date\n2. Estimated number of pages and products\n3. Preferred payment provider (e.g., Stripe, PayPal, Razorpay)\n4. Who will supply product photos, copy, and hosting\n\nOnce confirmed, I will send over the final brief!',
+            evidence: 'Client-ready draft'
+          };
+        }
+        if (p.includes('modern') || p.includes('design')) {
+          return {
+            text: '"modern" is marked Unclear because it describes a subjective feeling without naming a layout, color palette, or reference site. Ask the client for 2–3 websites they like so you both share the same visual baseline.',
+            evidence: 'Source quote: "modern"'
+          };
+        }
+        if (p.includes('quickly') || p.includes('deadline') || p.includes('time')) {
+          return {
+            text: 'No — BriefReady never converts "quickly" into an assumed number of days or weeks. Keep the Deadline field marked "To be confirmed" and ask the client for an exact target launch date or milestone.',
+            evidence: 'Source quote: "quickly"'
+          };
+        }
+        if (p.includes('payment') || p.includes('gateway')) {
+          return {
+            text: 'The client confirmed "payment integration", so checkout capability is required, but the provider is Missing. Ask which gateway (e.g., Stripe, PayPal, Razorpay), currencies, and payment methods they need.',
+            evidence: 'Source quote: "payment integration"'
+          };
+        }
+        if (p.includes('follow-up') || p.includes('draft') || p.includes('email') || p.includes('missing')) {
+          return {
+            text: 'Here is a concise follow-up:\n"Thanks for sharing your request. Before I prepare a timeline, could you confirm: (1) your target launch date, (2) estimated page and product count, (3) preferred payment gateway, and (4) whether you will supply product photos and copy?"',
+            evidence: 'Covers unresolved items'
+          };
+        }
+        return {
+          text: 'Based strictly on the original request, only explicitly stated items are Confirmed. Unclear wording and missing decisions remain "To be confirmed" until the client replies.',
+          evidence: 'Evidence-first policy active'
+        };
+      }
+
+      function renderMessages() {
+        chatMessagesEl.innerHTML = messages.map((m, idx) => {
+          if (m.role === 'user') {
+            return `
+              <div class="flex justify-end">
+                <div class="max-w-xl rounded-md bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-sm flex flex-col gap-1">
+                  <span data-design-text-token="label-md" class="font-label text-label-md opacity-80">You</span>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">${escapeHtml(m.text)}</p>
+                </div>
+              </div>
+            `;
+          }
+          return `
+            <div class="flex justify-start">
+              <div class="max-w-2xl rounded-md bg-dark-surface-container-low border border-dark-outline-variant px-gutter-md py-gutter-sm flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-dark-primary">BriefReady Assistant</span>
+                  ${m.evidence ? `<span data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">${escapeHtml(m.evidence)}</span>` : ''}
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface text-pretty whitespace-pre-line">${escapeHtml(m.text)}</p>
+                <div class="flex justify-end pt-1">
+                  <button type="button" data-copy-idx="${idx}" class="copy-reply-btn font-label text-label-md text-dark-on-surface-variant underline hover:text-dark-primary cursor-pointer">
+                    <span data-design-text-token="label-md">Copy reply</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        chatMessagesEl.querySelectorAll('.copy-reply-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-copy-idx'));
+            const msg = messages[idx];
+            if (msg && navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(msg.text).catch(() => {});
+            }
+            btn.querySelector('span').textContent = 'Copied!';
+            setTimeout(() => { btn.querySelector('span').textContent = 'Copy reply'; }, 1400);
+          });
+        });
+      }
+
+      function sendPrompt(text) {
+        const clean = text.trim();
+        if (!clean) return;
+        messages.push({ role: 'user', text: clean });
+        const reply = getAssistantReply(clean);
+        messages.push({ role: 'assistant', text: reply.text, evidence: reply.evidence });
+        renderMessages();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePreset = btn.getAttribute('data-preset');
+          counts = { ...PRESETS[activePreset] };
+          document.querySelectorAll('.preset-btn').forEach(b => {
+            b.className = b === btn
+              ? 'preset-btn px-2.5 py-1 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md cursor-pointer'
+              : 'preset-btn px-2.5 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high cursor-pointer';
+          });
+          renderContext();
+        });
+      });
+
+      document.querySelectorAll('.mode-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeMode = tab.getAttribute('data-mode');
+          document.querySelectorAll('.mode-tab').forEach(t => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.className = sel
+              ? 'mode-tab px-2.5 py-1 rounded-sm bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-md border border-dark-outline-variant cursor-pointer'
+              : 'mode-tab px-2.5 py-1 rounded-sm text-dark-on-surface-variant font-body text-label-md cursor-pointer';
+          });
+        });
+      });
+
+      document.getElementById('copy-thread-btn').addEventListener('click', () => {
+        const summary = messages.map(m => (m.role === 'user' ? 'You: ' : 'BriefReady: ') + m.text).join('\n\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        const lbl = document.getElementById('copy-thread-label');
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy summary'; }, 1400);
+      });
+
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        sendPrompt(chatInputEl.value);
+        chatInputEl.value = '';
+      });
+
+      document.querySelectorAll('.quick-prompt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sendPrompt(btn.getAttribute('data-prompt') || '');
+        });
+      });
+
+      document.getElementById('clear-chat-btn').addEventListener('click', () => {
+        counts = { ...PRESETS[activePreset] };
+        messages = JSON.parse(JSON.stringify(INITIAL_MESSAGES));
+        renderContext();
+        renderMessages();
+      });
+
+      renderContext();
+      renderMessages();
+    })();
+  </script>
+
+
+</body></html>

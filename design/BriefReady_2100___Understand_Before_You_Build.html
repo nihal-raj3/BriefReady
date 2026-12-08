@@ -1,0 +1,872 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady 2100 — Understand Before You Build</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f1cc735979f3d54===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F6',
+        'light-on-background': '#1C1B1A',
+        'light-surface': '#FDF8F6',
+        'light-surface-dim': '#DDD9D7',
+        'light-surface-bright': '#FDF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F1',
+        'light-surface-container': '#F2EDEB',
+        'light-surface-container-high': '#ECE7E5',
+        'light-surface-container-highest': '#E6E1E0',
+        'light-on-surface': '#1C1B1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#32302F',
+        'light-inverse-on-surface': '#F5F0EE',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141312',
+        'dark-on-background': '#E6E1E0',
+        'dark-surface': '#141312',
+        'dark-surface-dim': '#141312',
+        'dark-surface-bright': '#3A3938',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1C1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363433',
+        'dark-on-surface': '#E6E1E0',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E6E1E0',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .glass-panel {
+      background: linear-gradient(135deg, rgba(28, 27, 26, 0.92) 0%, rgba(15, 14, 13, 0.96) 100%);
+      backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-dark-surface/90">
+
+    <!-- Mobile Top Navigation Bar -->
+    <div class="lg:hidden flex items-center justify-between px-4 py-3 border-b border-dark-outline-variant bg-dark-surface-container-lowest sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-dark-on-surface" data-design-text-token="title-lg">BriefReady 2100</span>
+          <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Understand Before You Build</span>
+        </div>
+      </div>
+      <button type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="sidebar-nav" class="px-3 py-1.5 rounded bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface inline-flex items-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu</span>
+        <span class="font-body text-label-lg" data-design-text-token="label-lg">Menu</span>
+      </button>
+    </div>
+
+    <!-- Persistent Sidebar -->
+    <aside id="sidebar-nav" aria-label="Primary navigation" class="hidden lg:flex w-full lg:w-80 shrink-0 bg-dark-surface-container-lowest border-b lg:border-b-0 lg:border-r border-dark-outline-variant flex-col justify-between lg:min-h-screen">
+      <div class="p-gutter-md flex flex-col gap-gutter-lg">
+        <!-- Brand -->
+        <div class="hidden lg:flex items-center gap-gutter-sm px-2 pt-1">
+          <div class="w-9 h-9 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">BriefReady 2100</span>
+            <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Understand Before You Build</span>
+          </div>
+        </div>
+
+        <!-- 9 Navigation Items -->
+        <nav class="flex flex-col gap-gutter-xs" aria-label="Platform modules">
+          <button type="button" data-view="dashboard" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded bg-dark-surface-container-high text-dark-primary font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </button>
+          <button type="button" data-view="analysis" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg">New Project Analysis</span>
+          </button>
+          <button type="button" data-view="twin" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+            <span data-design-text-token="label-lg">Project Digital Twin</span>
+          </button>
+          <button type="button" data-view="radar" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radar</span>
+            <span data-design-text-token="label-lg">Ambiguity Radar</span>
+          </button>
+          <button type="button" data-view="simulator" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Stakeholder Simulator</span>
+          </button>
+          <button type="button" data-view="impact" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-lg">Scope Impact Analysis</span>
+          </button>
+          <button type="button" data-view="tests" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+            <span data-design-text-token="label-lg">Acceptance Test Generator</span>
+          </button>
+          <button type="button" data-view="saved" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">Saved Projects</span>
+          </button>
+          <button type="button" data-view="settings" class="nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-dark-outline-variant flex flex-col gap-1">
+        <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Evidence-First Engine</span>
+        <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">No fabricated deadlines or scope</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Shell -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest/90 backdrop-blur-md px-4 lg:px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <h1 id="view-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Project Intelligence Dashboard</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Demo Mode · Evidence Verified</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="top-analyse-cta" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-dark-primary-container transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Analyse New Project</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="flex-1 p-4 lg:p-page-margin flex flex-col gap-gutter-lg">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="app-view flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Projects analysed</span>
+              <span id="kpi-projects" class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Confirmed</span>
+              <span id="kpi-confirmed" class="font-headline text-headline-lg text-dark-primary tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Unclear</span>
+              <span id="kpi-unclear" class="font-headline text-headline-lg text-dark-tertiary tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Missing decisions</span>
+              <span id="kpi-missing" class="font-headline text-headline-lg text-dark-error tabular-nums" data-design-text-token="headline-lg">4</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">High-risk issues</span>
+              <span id="kpi-risks" class="font-headline text-headline-lg text-dark-error tabular-nums" data-design-text-token="headline-lg">3</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+              <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Pending clarifications</span>
+              <span id="kpi-questions" class="font-headline text-headline-lg text-dark-secondary tabular-nums" data-design-text-token="headline-lg">5</span>
+            </div>
+          </div>
+
+          <!-- Active Demo Project Highlight + Quick Module Launchers -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+            <div class="lg:col-span-7 glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Recent analysed projects</h2>
+                <span class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Local browser storage</span>
+              </div>
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-1 max-w-xl">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">E-Commerce Storefront</span>
+                      <span class="px-2 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Demo Example</span>
+                    </div>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">&#34;Build a modern e-commerce website quickly with payment integration. I will provide the logo, but you can arrange the rest.&#34;</p>
+                  </div>
+                  <button type="button" data-jump="analysis" class="jump-btn px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg cursor-pointer">
+                    <span data-design-text-token="label-lg">Open</span>
+                  </button>
+                </div>
+                <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-1">
+                    <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Architecture Studio Portfolio</span>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">3 Confirmed · 1 Unclear · 4 Missing</p>
+                  </div>
+                  <button type="button" data-jump="radar" class="jump-btn px-3 py-1.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-body text-label-lg cursor-pointer">
+                    <span data-design-text-token="label-lg">Inspect risks</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Intelligence modules</h2>
+              <div class="grid grid-cols-1 gap-gutter-sm">
+                <button type="button" data-jump="twin" class="jump-btn text-left rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm hover:border-dark-primary flex items-center justify-between cursor-pointer">
+                  <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Project Digital Twin (Dependency Graph)</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="simulator" class="jump-btn text-left rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm hover:border-dark-primary flex items-center justify-between cursor-pointer">
+                  <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">4-Perspective Stakeholder Simulator</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-secondary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="impact" class="jump-btn text-left rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm hover:border-dark-primary flex items-center justify-between cursor-pointer">
+                  <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Scope Change Impact Predictor</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-tertiary" aria-hidden="true">arrow_forward</span>
+                </button>
+                <button type="button" data-jump="tests" class="jump-btn text-left rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm hover:border-dark-primary flex items-center justify-between cursor-pointer">
+                  <span class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Requirement-to-Test Generator</span>
+                  <span class="material-symbols-outlined text-[18px] text-dark-primary" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: NEW PROJECT ANALYSIS & EDITABLE BRIEF -->
+        <section id="view-analysis" hidden class="app-view flex flex-col gap-gutter-lg">
+          <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <label for="req-editor" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">AI Requirement Intelligence Engine</label>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Paste a client request. Every confirmed or unclear item must quote the exact source phrase; missing decisions never fabricate evidence.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" id="save-project-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-body text-label-lg cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                  <span data-design-text-token="label-lg">Save local</span>
+                </button>
+                <button type="button" id="run-engine-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-dark-primary-container cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">Analyse Request</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="req-editor" rows="3" class="w-full rounded bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md font-body text-body-lg text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none">Build a modern e-commerce website quickly with payment integration. I will provide the logo, but you can arrange the rest.</textarea>
+
+            <!-- Live Source Quote Highlighter -->
+            <div class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-md py-gutter-sm flex flex-wrap items-start gap-gutter-sm">
+              <span class="font-label text-label-md text-dark-primary shrink-0 pt-0.5" data-design-text-token="label-md">Source evidence:</span>
+              <p id="source-highlight-strip" class="font-body text-body-md text-dark-on-surface"></p>
+            </div>
+          </div>
+
+          <!-- 3-State Classification Columns -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span id="col-label-confirmed" class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">CONFIRMED (3)</span>
+                <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Verified quote</span>
+              </div>
+              <div id="list-confirmed" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span id="col-label-unclear" class="font-label text-label-md text-dark-tertiary" data-design-text-token="label-md">UNCLEAR (3)</span>
+                <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Needs clarification</span>
+              </div>
+              <div id="list-unclear" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span id="col-label-missing" class="font-label text-label-md text-dark-error" data-design-text-token="label-md">MISSING (4)</span>
+                <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">No fabricated quotes</span>
+              </div>
+              <div id="list-missing" class="flex flex-col gap-gutter-sm"></div>
+            </div>
+          </div>
+
+          <!-- Editable Project Brief -->
+          <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-dark-outline-variant pb-gutter-sm">
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Editable Project Brief</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Unresolved items remain marked &#34;To be confirmed&#34;. Edit fields inline or copy the structured brief.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" id="toggle-brief-edit" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-body text-label-lg cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                  <span id="brief-edit-label" data-design-text-token="label-lg">Edit brief</span>
+                </button>
+                <button type="button" id="copy-brief-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-brief-label" data-design-text-token="label-lg">Copy brief</span>
+                </button>
+              </div>
+            </div>
+            <div id="brief-sections-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: PROJECT DIGITAL TWIN -->
+        <section id="view-twin" hidden class="app-view grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <div class="lg:col-span-8 glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Project Digital Twin Graph</h2>
+              <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Click any node to inspect evidence &amp; dependencies</span>
+            </div>
+            <div class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex justify-center">
+                <button type="button" data-node="objective" class="twin-node px-5 py-3 rounded-md bg-dark-primary text-dark-on-primary font-title text-title-md cursor-pointer">
+                  <span data-design-text-token="title-md">Objective: E-Commerce Website (REQ-001)</span>
+                </button>
+              </div>
+              <div class="flex justify-center" aria-hidden="true">
+                <svg class="w-full max-w-lg h-10 text-dark-outline" viewBox="0 0 400 40" fill="none">
+                  <path d="M200 0 L200 18 M200 18 L66 18 L66 40 M200 18 L200 40 M200 18 L334 18 L334 40" stroke="currentColor" stroke-width="1.5"></path>
+                </svg>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <button type="button" data-node="payment" class="twin-node rounded-md bg-dark-surface-container border border-dark-primary p-gutter-sm text-left cursor-pointer">
+                  <span class="font-label text-label-md text-dark-primary block" data-design-text-token="label-md">Confirmed · REQ-002</span>
+                  <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Payment Module</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant block mt-1" data-design-text-token="body-sm">Edge: requires checkout</span>
+                </button>
+                <button type="button" data-node="design" class="twin-node rounded-md bg-dark-surface-container border border-dark-tertiary p-gutter-sm text-left cursor-pointer">
+                  <span class="font-label text-label-md text-dark-tertiary block" data-design-text-token="label-md">Unclear · AMB-001</span>
+                  <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">&#34;Modern&#34; UI Theme</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant block mt-1" data-design-text-token="body-sm">Edge: uses client logo</span>
+                </button>
+                <button type="button" data-node="hosting" class="twin-node rounded-md bg-dark-surface-container border border-dark-error p-gutter-sm text-left cursor-pointer">
+                  <span class="font-label text-label-md text-dark-error block" data-design-text-token="label-md">Proposed / Missing · GAP-001</span>
+                  <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Hosting &amp; Pages</span>
+                  <span class="font-body text-body-sm text-dark-on-surface-variant block mt-1" data-design-text-token="body-sm">Edge: blocks launch</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <aside class="lg:col-span-4 glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Node Inspector</h3>
+            <div id="twin-detail" class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">REQ-001 · Confirmed</span>
+              <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Select a node in the Project Digital Twin to inspect its source evidence, description, dependencies, and status.</p>
+            </div>
+          </aside>
+        </section>
+
+        <!-- VIEW 4: AMBIGUITY RADAR -->
+        <section id="view-radar" hidden class="app-view flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Ambiguity &amp; Risk Radar (Rule-Based)</h2>
+              <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Transparent rule-based scoring · Not a predictive guarantee</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <button type="button" data-severity="all" class="risk-filter px-3 py-1 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md cursor-pointer">All</button>
+              <button type="button" data-severity="Critical" class="risk-filter px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md cursor-pointer">Critical</button>
+              <button type="button" data-severity="High" class="risk-filter px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md cursor-pointer">High</button>
+              <button type="button" data-severity="Medium" class="risk-filter px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md cursor-pointer">Medium</button>
+            </div>
+          </div>
+          <div id="radar-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+        </section>
+
+        <!-- VIEW 5: STAKEHOLDER SIMULATOR -->
+        <section id="view-simulator" hidden class="app-view flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">AI Stakeholder Simulator</h2>
+            <span class="px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Hypothetical simulation — Not real stakeholder statements</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Client (Simulated)</span>
+              <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Assumes &#34;quickly&#34; means launching in 2 weeks and that &#34;arrange the rest&#34; includes product copy &amp; hosting.</p>
+              <span class="font-body text-body-sm text-dark-tertiary" data-design-text-token="body-sm">Conflict: Timeline vs. full asset creation</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <span class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Developer (Simulated)</span>
+              <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Needs exact payment gateway, SKU count, and hosting credentials before estimating or setting up checkout.</p>
+              <span class="font-body text-body-sm text-dark-primary" data-design-text-token="body-sm">Question: Which payment gateway &amp; hosting?</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <span class="font-label text-label-md text-dark-tertiary" data-design-text-token="label-md">Designer (Simulated)</span>
+              <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Needs 2–3 visual references for &#34;modern&#34; and vector logo + product photography before wireframing.</p>
+              <span class="font-body text-body-sm text-dark-primary" data-design-text-token="body-sm">Question: Share 2–3 &#34;modern&#34; reference sites?</span>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <span class="font-label text-label-md text-dark-error" data-design-text-token="label-md">Tester (Simulated)</span>
+              <p class="font-body text-body-sm text-dark-on-surface" data-design-text-token="body-sm">Cannot write checkout acceptance tests without payment failure, currency, and refund rules.</p>
+              <span class="font-body text-body-sm text-dark-primary" data-design-text-token="body-sm">Question: What defines checkout &#34;done&#34;?</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SCOPE IMPACT ANALYSIS -->
+        <section id="view-impact" hidden class="app-view flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Scope Change Impact Predictor</h2>
+            <span class="font-label text-label-md text-dark-tertiary" data-design-text-token="label-md">Cost &amp; time estimates require human input</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <label for="impact-req-select" class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Original Confirmed Requirement</label>
+              <select id="impact-req-select" class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md text-dark-on-surface">
+                <option value="payment">REQ-002: &#34;The website must support online payments.&#34;</option>
+                <option value="store">REQ-001: &#34;Build an e-commerce website.&#34;</option>
+              </select>
+            </div>
+            <div class="glass-panel rounded-md border border-dark-primary p-gutter-md flex flex-col gap-2">
+              <label for="impact-change-input" class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Proposed Scope Change</label>
+              <div class="flex gap-gutter-sm">
+                <input id="impact-change-input" type="text" value="Support multiple payment providers and international currencies." class="flex-1 rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md text-dark-on-surface">
+                <button type="button" id="run-impact-btn" class="px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg cursor-pointer">Predict</button>
+              </div>
+            </div>
+          </div>
+          <div id="impact-results" class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Predicted Ripple Effects (Affected Digital Twin node: Payment Module)</span>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Architecture: Multi-gateway adapter + FX currency rounding · Testing: +6 edge-case scenarios · Dependencies: Tax &amp; regional compliance · Effort/Cost: Requires human input.</p>
+          </div>
+        </section>
+
+        <!-- VIEW 7: ACCEPTANCE TEST GENERATOR -->
+        <section id="view-tests" hidden class="app-view flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Requirement-to-Test Generator</h2>
+            <span class="font-label text-label-md text-dark-primary" data-design-text-token="label-md">Linked to confirmed requirements only</span>
+          </div>
+          <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">REQ-002: Users can complete online payments</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Confirmed Requirement</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">User Story: As a shopper, I want to pay online at checkout so that my order is confirmed.</p>
+            <ul class="flex flex-col gap-1.5 font-body text-body-sm text-dark-on-surface">
+              <li>• Positive: User selects supported payment method and receives order confirmation.</li>
+              <li>• Negative: Failed payment displays actionable error without charging twice.</li>
+              <li>• Edge case: Duplicate payment submission is blocked idempotently.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- VIEW 8: SAVED PROJECTS -->
+        <section id="view-saved" hidden class="app-view flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Saved Local Projects</h2>
+            <button type="button" id="clear-saved-btn" class="px-3 py-1.5 rounded bg-dark-error-container text-dark-on-error-container font-body text-label-lg cursor-pointer">Delete all local data</button>
+          </div>
+          <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Stored only in your browser&#39;s local storage. No server database or user account is required.</p>
+          <div id="saved-projects-list" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+
+        <!-- VIEW 9: SETTINGS -->
+        <section id="view-settings" hidden class="app-view flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Privacy &amp; API Settings</h2>
+          <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Backend AI Key &amp; Data Policy</span>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">AI API keys (Gemini / OpenAI) live exclusively on the backend via environment variables. Project text is sent to the external AI provider only when you run an analysis, and is never stored on the server by default.</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TITLES = {
+        dashboard: 'Project Intelligence Dashboard',
+        analysis: 'AI Requirement Intelligence Engine',
+        twin: 'Project Digital Twin',
+        radar: 'Ambiguity & Risk Radar',
+        simulator: 'AI Stakeholder Simulator',
+        impact: 'Scope Change Impact Predictor',
+        tests: 'Requirement-to-Test Generator',
+        saved: 'Saved Local Projects',
+        settings: 'Privacy & API Settings'
+      };
+
+      const TWIN_NODES = {
+        objective: { tag: 'REQ-001 · Confirmed', text: 'Objective: E-commerce website (Quote: "e-commerce website"). Connected to Payment Module, UI Theme, and Hosting.' },
+        payment: { tag: 'REQ-002 · Confirmed', text: 'Payment Module (Quote: "payment integration"). Provider & currencies remain To be confirmed.' },
+        design: { tag: 'AMB-001 · Unclear', text: 'UI Theme (Quote: "modern"). Requires 2–3 reference websites before design starts.' },
+        hosting: { tag: 'GAP-001 · Proposed / Missing', text: 'Hosting & Pages (No quote). No page count or hosting owner stated in request.' }
+      };
+
+      let state = {
+        text: 'Build a modern e-commerce website quickly with payment integration. I will provide the logo, but you can arrange the rest.',
+        confirmed: [
+          { id: 'REQ-001', conf: '98%', title: 'E-commerce website', quote: 'e-commerce website', desc: 'Core storefront build explicitly requested.' },
+          { id: 'REQ-002', conf: '96%', title: 'Payment integration', quote: 'payment integration', desc: 'Online checkout payment required.' },
+          { id: 'REQ-003', conf: '99%', title: 'Client supplies logo', quote: 'I will provide the logo', desc: 'Logo asset responsibility assigned to client.' }
+        ],
+        unclear: [
+          { id: 'AMB-001', tag: 'Vague term', title: 'Design direction', quote: 'modern', desc: 'Subjective aesthetic; needs visual references.' },
+          { id: 'AMB-002', tag: 'Vague timeline', title: 'Delivery deadline', quote: 'quickly', desc: 'Urgency stated without a calendar date.' },
+          { id: 'AMB-003', tag: 'Unclear ownership', title: 'Remaining content & assets', quote: 'you can arrange the rest', desc: 'Copy, photos, and hosting ownership ambiguous.' }
+        ],
+        missing: [
+          { id: 'GAP-001', title: 'Page count & sitemap', desc: 'Number of storefront and info pages not specified.' },
+          { id: 'GAP-002', title: 'Payment gateway provider', desc: 'Stripe, PayPal, or Razorpay not specified.' },
+          { id: 'GAP-003', title: 'Hosting & domain ownership', desc: 'Deployment account and maintenance unassigned.' },
+          { id: 'GAP-004', title: 'Acceptance criteria', desc: 'Definition of done not stated.' }
+        ],
+        risks: [
+          { title: 'Undefined Delivery Deadline', severity: 'Critical', category: 'Timeline', evidence: '"quickly"', explanation: 'No target launch date or milestone provided.', question: 'What is your exact target launch date?', impact: 'High risk of schedule mismatch.' },
+          { title: 'Unspecified Payment Provider', severity: 'High', category: 'Integration', evidence: '"payment integration"', explanation: 'Gateway, fees, and supported currencies omitted.', question: 'Which payment gateway should we integrate?', impact: 'Blocks checkout architecture and testing.' },
+          { title: 'Unclear Content & Asset Ownership', severity: 'High', category: 'Ownership', evidence: '"you can arrange the rest"', explanation: 'Unclear if builder must write copy and source photos.', question: 'Will you supply product copy and photography?', impact: 'Major hidden effort if builder creates content.' },
+          { title: 'Subjective Design Direction', severity: 'Medium', category: 'Design', evidence: '"modern"', explanation: 'Subjective styling term without reference links.', question: 'Can you share 2–3 reference websites?', impact: 'Revisions likely without visual alignment.' }
+        ],
+        briefEditing: false,
+        briefFields: [
+          { label: 'Project Overview', value: 'E-commerce website with online payment integration; client provides logo.' },
+          { label: 'Deadline', value: 'To be confirmed ("quickly" stated)' },
+          { label: 'Deliverables', value: 'Storefront pages (count To be confirmed), checkout payment flow' },
+          { label: 'Responsibilities & Hosting', value: 'Logo: Client · Copy, product photos & hosting: To be confirmed' }
+        ]
+      };
+
+      let activeQuote = '';
+      let riskFilter = 'all';
+
+      function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function renderSourceHighlight() {
+        const el = document.getElementById('source-highlight-strip');
+        let html = esc(state.text);
+        if (activeQuote) {
+          const sq = esc(activeQuote).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          html = html.replace(new RegExp('(' + sq + ')', 'gi'), '<mark class="bg-dark-primary text-dark-on-primary px-1 rounded-sm font-semibold">$1</mark>');
+        }
+        el.innerHTML = '"' + html + '"';
+      }
+
+      function renderAnalysisColumns() {
+        document.getElementById('col-label-confirmed').textContent = `CONFIRMED (${state.confirmed.length})`;
+        document.getElementById('col-label-unclear').textContent = `UNCLEAR (${state.unclear.length})`;
+        document.getElementById('col-label-missing').textContent = `MISSING (${state.missing.length})`;
+        document.getElementById('kpi-confirmed').textContent = state.confirmed.length;
+        document.getElementById('kpi-unclear').textContent = state.unclear.length;
+        document.getElementById('kpi-missing').textContent = state.missing.length;
+
+        document.getElementById('list-confirmed').innerHTML = state.confirmed.map(item => `
+          <div data-quote="${esc(item.quote)}" class="quote-card rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex flex-col gap-1 cursor-pointer hover:border-dark-primary">
+            <span class="font-label text-label-md text-dark-primary">${esc(item.id)} · ${esc(item.conf)} conf.</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">${esc(item.title)}</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Quote: "${esc(item.quote)}"</p>
+          </div>
+        `).join('');
+
+        document.getElementById('list-unclear').innerHTML = state.unclear.map((item, idx) => `
+          <div data-quote="${esc(item.quote)}" class="quote-card rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex flex-col gap-1.5 cursor-pointer hover:border-dark-tertiary">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-dark-tertiary">${esc(item.id)} · ${esc(item.tag)}</span>
+              <button type="button" data-confirm-idx="${idx}" class="confirm-unclear-btn px-2 py-0.5 rounded bg-dark-surface-container-high text-dark-primary font-label text-label-md cursor-pointer">Confirm</button>
+            </div>
+            <h3 class="font-title text-title-md text-dark-on-surface">${esc(item.title)}</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">Quote: "${esc(item.quote)}"</p>
+          </div>
+        `).join('');
+
+        document.getElementById('list-missing').innerHTML = state.missing.map(item => `
+          <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-sm flex flex-col gap-1">
+            <span class="font-label text-label-md text-dark-error">${esc(item.id)} · To be confirmed</span>
+            <h3 class="font-title text-title-md text-dark-on-surface">${esc(item.title)}</h3>
+            <p class="font-body text-body-sm text-dark-on-surface-variant">${esc(item.desc)}</p>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.quote-card').forEach(card => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('.confirm-unclear-btn')) return;
+            const q = card.getAttribute('data-quote') || '';
+            activeQuote = activeQuote === q ? '' : q;
+            renderSourceHighlight();
+          });
+        });
+
+        document.querySelectorAll('.confirm-unclear-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-confirm-idx'));
+            const item = state.unclear.splice(idx, 1)[0];
+            state.confirmed.push({ id: 'REQ-00' + (state.confirmed.length + 1), conf: 'User', title: item.title, quote: item.quote, desc: 'Confirmed by user.' });
+            renderAnalysisColumns();
+          });
+        });
+      }
+
+      function renderBrief() {
+        document.getElementById('brief-sections-grid').innerHTML = state.briefFields.map((f, idx) => `
+          <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+            <span class="font-label text-label-md text-dark-primary">${esc(f.label)}</span>
+            ${state.briefEditing
+              ? `<input type="text" data-brief-idx="${idx}" value="${esc(f.value)}" class="brief-input rounded bg-dark-surface-container-lowest border border-dark-primary px-2.5 py-1.5 font-body text-body-md text-dark-on-surface">`
+              : `<p class="font-body text-body-md text-dark-on-surface">${esc(f.value)}</p>`}
+          </div>
+        `).join('');
+
+        if (state.briefEditing) {
+          document.querySelectorAll('.brief-input').forEach(inp => {
+            inp.addEventListener('input', (e) => {
+              state.briefFields[Number(e.target.getAttribute('data-brief-idx'))].value = e.target.value;
+            });
+          });
+        }
+      }
+
+      function renderRadar() {
+        const list = riskFilter === 'all' ? state.risks : state.risks.filter(r => r.severity === riskFilter);
+        document.getElementById('radar-cards-grid').innerHTML = list.map(r => {
+          const badge = r.severity === 'Critical'
+            ? 'bg-dark-error-container text-dark-on-error-container'
+            : r.severity === 'High'
+              ? 'bg-dark-tertiary-container text-dark-on-tertiary-container'
+              : 'bg-dark-secondary-container text-dark-on-secondary-container';
+          return `
+            <div class="glass-panel rounded-md border border-dark-outline-variant p-gutter-md flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-dark-on-surface">${esc(r.title)}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-label text-label-md ${badge}">${esc(r.severity)}</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Evidence: ${esc(r.evidence)} — ${esc(r.explanation)}</p>
+              <p class="font-body text-body-sm text-dark-primary">Ask: "${esc(r.question)}"</p>
+              <p class="font-body text-body-sm text-dark-on-surface-variant">Impact: ${esc(r.impact)}</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSaved() {
+        let saved = [];
+        try { saved = JSON.parse(localStorage.getItem('briefready2100_saved') || '[]'); } catch (e) {}
+        const el = document.getElementById('saved-projects-list');
+        if (!saved.length) {
+          el.innerHTML = '<div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md font-body text-body-sm text-dark-on-surface-variant">No custom projects saved yet. Click "Save local" in New Project Analysis to store a snapshot.</div>';
+          return;
+        }
+        el.innerHTML = saved.map((p, i) => `
+          <div class="rounded bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex items-center justify-between gap-2">
+            <span class="font-body text-body-md text-dark-on-surface">${esc(p.text.slice(0, 90))}...</span>
+            <button type="button" data-del-idx="${i}" class="del-saved-btn px-3 py-1 rounded bg-dark-error-container text-dark-on-error-container font-label text-label-md cursor-pointer">Delete</button>
+          </div>
+        `).join('');
+        document.querySelectorAll('.del-saved-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            saved.splice(Number(btn.getAttribute('data-del-idx')), 1);
+            try { localStorage.setItem('briefready2100_saved', JSON.stringify(saved)); } catch (e) {}
+            renderSaved();
+          });
+        });
+      }
+
+      function switchView(view) {
+        document.querySelectorAll('.app-view').forEach(el => {
+          if (el.id === 'view-' + view) el.removeAttribute('hidden');
+          else el.setAttribute('hidden', '');
+        });
+        document.querySelectorAll('.nav-item').forEach(btn => {
+          const active = btn.getAttribute('data-view') === view;
+          btn.className = active
+            ? 'nav-item flex items-center gap-gutter-sm px-3 py-2 rounded bg-dark-surface-container-high text-dark-primary font-body text-label-lg text-left cursor-pointer'
+            : 'nav-item flex items-center gap-gutter-sm px-3 py-2 rounded text-dark-on-surface-variant hover:bg-dark-surface-container-low hover:text-dark-on-surface font-body text-label-lg text-left cursor-pointer';
+        });
+        document.getElementById('view-title').textContent = TITLES[view] || 'BriefReady 2100';
+      }
+
+      document.querySelectorAll('.nav-item').forEach(btn => btn.addEventListener('click', () => switchView(btn.getAttribute('data-view'))));
+      document.querySelectorAll('.jump-btn').forEach(btn => btn.addEventListener('click', () => switchView(btn.getAttribute('data-jump'))));
+      document.getElementById('top-analyse-cta').addEventListener('click', () => switchView('analysis'));
+
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        const nav = document.getElementById('sidebar-nav');
+        const expanded = nav.classList.contains('hidden');
+        nav.classList.toggle('hidden');
+        document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      });
+
+      document.getElementById('run-engine-btn').addEventListener('click', () => {
+        state.text = document.getElementById('req-editor').value.trim() || state.text;
+        activeQuote = '';
+        renderSourceHighlight();
+        renderAnalysisColumns();
+      });
+
+      document.getElementById('toggle-brief-edit').addEventListener('click', () => {
+        state.briefEditing = !state.briefEditing;
+        document.getElementById('brief-edit-label').textContent = state.briefEditing ? 'Done editing' : 'Edit brief';
+        renderBrief();
+      });
+
+      document.getElementById('copy-brief-btn').addEventListener('click', () => {
+        const out = state.briefFields.map(f => f.label + ': ' + f.value).join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(out).catch(() => {});
+        const lbl = document.getElementById('copy-brief-label');
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { lbl.textContent = 'Copy brief'; }, 1400);
+      });
+
+      document.getElementById('save-project-btn').addEventListener('click', () => {
+        try {
+          const saved = JSON.parse(localStorage.getItem('briefready2100_saved') || '[]');
+          saved.unshift({ text: state.text, date: new Date().toISOString() });
+          localStorage.setItem('briefready2100_saved', JSON.stringify(saved.slice(0, 10)));
+        } catch (e) {}
+        renderSaved();
+      });
+
+      document.getElementById('clear-saved-btn').addEventListener('click', () => {
+        try { localStorage.removeItem('briefready2100_saved'); } catch (e) {}
+        renderSaved();
+      });
+
+      document.querySelectorAll('.twin-node').forEach(node => {
+        node.addEventListener('click', () => {
+          const info = TWIN_NODES[node.getAttribute('data-node')];
+          if (!info) return;
+          document.getElementById('twin-detail').innerHTML = `
+            <span class="font-label text-label-md text-dark-primary">${esc(info.tag)}</span>
+            <p class="font-body text-body-md text-dark-on-surface">${esc(info.text)}</p>
+          `;
+        });
+      });
+
+      document.querySelectorAll('.risk-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          riskFilter = btn.getAttribute('data-severity');
+          document.querySelectorAll('.risk-filter').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'risk-filter px-3 py-1 rounded-full bg-dark-primary text-dark-on-primary font-label text-label-md cursor-pointer'
+              : 'risk-filter px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md cursor-pointer';
+          });
+          renderRadar();
+        });
+      });
+
+      document.getElementById('run-impact-btn').addEventListener('click', () => {
+        const change = document.getElementById('impact-change-input').value.trim();
+        document.getElementById('impact-results').innerHTML = `
+          <span class="font-title text-title-md text-dark-on-surface">Predicted Ripple Effects for: "${esc(change)}"</span>
+          <p class="font-body text-body-sm text-dark-on-surface-variant">Affected Twin Nodes: Payment Module, Checkout Acceptance Tests · Architecture: Gateway abstraction &amp; FX rounding · Effort/Cost: Requires human input.</p>
+        `;
+      });
+
+      renderSourceHighlight();
+      renderAnalysisColumns();
+      renderBrief();
+      renderRadar();
+      renderSaved();
+    })();
+  </script>
+
+</body></html>

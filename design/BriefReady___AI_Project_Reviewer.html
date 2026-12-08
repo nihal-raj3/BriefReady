@@ -1,0 +1,882 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BriefReady — AI Project Reviewer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1f1cc735979f3d54===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#781F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9A3412',
+        'light-on-primary-container': '#FFBDA9',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#004172',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005999',
+        'light-on-tertiary-container': '#ABCFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FDF8F6',
+        'light-on-background': '#1C1B1A',
+        'light-surface': '#FDF8F6',
+        'light-surface-dim': '#DDD9D7',
+        'light-surface-bright': '#FDF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7F3F1',
+        'light-surface-container': '#F2EDEB',
+        'light-surface-container-high': '#ECE7E5',
+        'light-surface-container-highest': '#E6E1E0',
+        'light-on-surface': '#1C1B1A',
+        'light-surface-variant': '#FCDCD3',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B7',
+        'light-inverse-surface': '#32302F',
+        'light-inverse-on-surface': '#F5F0EE',
+        'light-inverse-primary': '#FFB59F',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5F1600',
+        'dark-primary-container': '#9A3412',
+        'dark-on-primary-container': '#FFBDA9',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#A0CAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#005999',
+        'dark-on-tertiary-container': '#ABCFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#141312',
+        'dark-on-background': '#E6E1E0',
+        'dark-surface': '#141312',
+        'dark-surface-dim': '#141312',
+        'dark-surface-bright': '#3A3938',
+        'dark-surface-container-lowest': '#0F0E0D',
+        'dark-surface-container-low': '#1C1B1A',
+        'dark-surface-container': '#211F1E',
+        'dark-surface-container-high': '#2B2A29',
+        'dark-surface-container-highest': '#363433',
+        'dark-on-surface': '#E6E1E0',
+        'dark-surface-variant': '#57423C',
+        'dark-on-surface-variant': '#DEC0B7',
+        'dark-outline': '#A68B83',
+        'dark-outline-variant': '#57423C',
+        'dark-inverse-surface': '#E6E1E0',
+        'dark-inverse-on-surface': '#32302F',
+        'dark-inverse-primary': '#A53C19',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Recursive:wght@400;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-dark-surface">
+
+    <!-- Top Header -->
+    <header class="border-b border-dark-outline-variant bg-dark-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">fact_check</span>
+          </div>
+          <div class="flex flex-col">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">BriefReady</span>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md" data-design-text-token="label-md">AI Project Reviewer</span>
+            </div>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Turn vague requests into clear project briefs. Understand the scope before the work begins.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-surface-container border border-dark-outline-variant font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-[16px] text-dark-secondary" aria-hidden="true">verified_user</span>
+            <span>No-assumption policy</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Request Input Section -->
+      <section aria-labelledby="request-input-heading" class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="client-request-input" id="request-input-heading" class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">
+              Paste your client&#39;s project request
+            </label>
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Paste a message from email, WhatsApp, or a freelance platform. Click any requirement below to highlight its source phrase.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Samples:</span>
+            <button type="button" data-sample="ecommerce" class="sample-btn px-3 py-1 rounded-full bg-dark-surface-variant text-dark-on-surface-variant font-label text-label-md hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md">E-commerce (Example)</span>
+            </button>
+            <button type="button" data-sample="portfolio" class="sample-btn px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Agency Portfolio</span>
+            </button>
+            <button type="button" data-sample="booking" class="sample-btn px-3 py-1 rounded-full bg-dark-surface-container text-dark-on-surface-variant border border-dark-outline-variant font-label text-label-md hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Booking App</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <textarea id="client-request-input" rows="3" class="w-full rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-md py-gutter-sm font-body text-body-lg text-dark-on-surface focus:border-dark-primary focus:ring-1 focus:ring-dark-primary focus:outline-none" placeholder="Paste the original client request here...">Build a modern e-commerce website quickly with payment integration.</textarea>
+
+            <!-- Live Evidence Highlighter Strip -->
+            <div class="rounded bg-dark-surface-container-low border border-dark-outline-variant px-gutter-md py-gutter-sm flex items-start gap-gutter-sm">
+              <span class="font-label text-label-md text-dark-on-surface-variant shrink-0 pt-0.5" data-design-text-token="label-md">Source text:</span>
+              <p id="highlighted-request" class="font-body text-body-md text-dark-on-surface text-pretty">
+                &#34;Build a <mark class="bg-warning-container text-on-warning-container px-1 rounded-sm">modern</mark> <mark class="bg-dark-secondary-container text-dark-on-secondary-container px-1 rounded-sm">e-commerce website</mark> <mark class="bg-warning-container text-on-warning-container px-1 rounded-sm">quickly</mark> with <mark class="bg-dark-secondary-container text-dark-on-secondary-container px-1 rounded-sm">payment integration</mark>.&#34;
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 flex flex-col justify-between gap-gutter-md rounded bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <span class="font-title text-title-md text-dark-on-surface" data-design-text-token="title-md">Analysis overview</span>
+                <span id="unresolved-pill" class="font-label text-label-md text-dark-primary tabular-nums" data-design-text-token="label-md">7 decisions unresolved</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <div class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-sm py-gutter-sm flex flex-col items-center">
+                  <span id="count-confirmed" class="font-headline text-headline-md text-dark-secondary tabular-nums" data-design-text-token="headline-md">3</span>
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Confirmed</span>
+                </div>
+                <div class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-sm py-gutter-sm flex flex-col items-center">
+                  <span id="count-unclear" class="font-headline text-headline-md text-dark-primary tabular-nums" data-design-text-token="headline-md">3</span>
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Unclear</span>
+                </div>
+                <div class="rounded bg-dark-surface-container-lowest border border-dark-outline-variant px-gutter-sm py-gutter-sm flex flex-col items-center">
+                  <span id="count-missing" class="font-headline text-headline-md text-dark-error tabular-nums" data-design-text-token="headline-md">4</span>
+                  <span class="font-label text-label-md text-dark-on-surface-variant" data-design-text-token="label-md">Missing</span>
+                </div>
+              </div>
+              <!-- Scope Completeness Indicator -->
+              <div class="flex flex-col gap-gutter-xs pt-1">
+                <div class="flex items-center justify-between">
+                  <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Scope completeness indicator</span>
+                  <span id="scope-ratio" class="font-label text-label-md text-dark-on-surface tabular-nums" data-design-text-token="label-md">3 / 10 decided</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-dark-surface-container-highest overflow-hidden flex">
+                  <div id="bar-confirmed" class="bg-dark-secondary h-full" style="width: 30%;"></div>
+                  <div id="bar-unclear" class="bg-warning h-full" style="width: 30%;"></div>
+                  <div id="bar-missing" class="bg-dark-error h-full" style="width: 40%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="analyze-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer">
+              <span data-design-text-token="label-lg">Analyze Project Request</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Three-Column Evidence Triage Board -->
+      <section aria-labelledby="triage-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+          <h2 id="triage-heading" class="font-headline text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">
+            Evidence-based requirement triage
+          </h2>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+            Every confirmed or unclear item quotes the exact phrase from the client&#39;s message.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- Column 1: Confirmed -->
+          <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-success -->
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-secondary-container text-dark-on-secondary-container font-label">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Confirmed</span>
+                </span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Explicitly stated</span>
+              </div>
+              <!-- COMPONENT: badge-numeric -->
+              <span id="col-count-confirmed" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface font-label tabular-nums">
+                <span data-design-text-token="label-md" class="text-label-md">3</span>
+              </span>
+            </header>
+            <div id="confirmed-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <!-- Column 2: Unclear -->
+          <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-warning -->
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">help</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Unclear</span>
+                </span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Needs clarification</span>
+              </div>
+              <!-- COMPONENT: badge-numeric -->
+              <span id="col-count-unclear" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface font-label tabular-nums">
+                <span data-design-text-token="label-md" class="text-label-md">3</span>
+              </span>
+            </header>
+            <div id="unclear-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+
+          <!-- Column 3: Missing -->
+          <div class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md h-full">
+            <header class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-error -->
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-dark-error-container text-dark-on-error-container font-label">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">warning</span>
+                  <span data-design-text-token="label-md" class="text-label-md">Missing</span>
+                </span>
+                <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Not specified</span>
+              </div>
+              <!-- COMPONENT: badge-numeric -->
+              <span id="col-count-missing" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface font-label tabular-nums">
+                <span data-design-text-token="label-md" class="text-label-md">4</span>
+              </span>
+            </header>
+            <div id="missing-list" class="flex flex-col gap-gutter-sm"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Inspector: Tabbed Brief, Deliverables Checklist & Client Questions -->
+      <section aria-label="Generated deliverables and client questions" class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-dark-outline-variant pb-gutter-md">
+            <div role="tablist" aria-label="Output views" class="inline-flex flex-wrap items-center gap-1 p-1 rounded bg-dark-surface-container border border-dark-outline-variant">
+              <button role="tab" id="tab-brief" aria-selected="true" aria-controls="panel-brief" tabindex="0" class="output-tab inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm bg-dark-surface-container-lowest text-dark-on-surface font-body text-label-lg border border-dark-outline-variant cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                <span data-design-text-token="label-lg">Generated project brief</span>
+              </button>
+              <button role="tab" id="tab-checklist" aria-selected="false" aria-controls="panel-checklist" tabindex="-1" class="output-tab inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-body text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+                <span data-design-text-token="label-lg">Deliverables checklist</span>
+              </button>
+              <button role="tab" id="tab-questions" aria-selected="false" aria-controls="panel-questions" tabindex="-1" class="output-tab inline-flex items-center gap-2 px-3.5 py-1.5 rounded-sm text-dark-on-surface-variant hover:text-dark-on-surface font-body text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+                <span data-design-text-token="label-lg">Client questions</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: button-secondary -->
+              <button id="toggle-edit-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-dark-surface-container-lowest text-dark-on-surface border border-dark-outline-variant font-body text-label-lg hover:bg-dark-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                <span id="edit-btn-label" data-design-text-token="label-lg">Edit brief</span>
+              </button>
+
+              <!-- COMPONENT: button-with-icon -->
+              <button id="copy-active-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-dark-primary text-dark-on-primary font-body text-label-lg hover:bg-dark-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                <span id="copy-btn-label" data-design-text-token="label-lg">Copy brief</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel 1: Generated Project Brief -->
+          <div role="tabpanel" id="panel-brief" aria-labelledby="tab-brief" tabindex="0" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+                Unresolved items remain marked &#34;To be confirmed&#34; until you edit them or the client responds.
+              </p>
+              <span id="draft-status" class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Draft ready</span>
+            </div>
+            <div id="brief-fields-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md"></div>
+          </div>
+
+          <!-- Panel 2: Deliverables Checklist -->
+          <div role="tabpanel" id="panel-checklist" aria-labelledby="tab-checklist" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Actionable tasks separated into confirmed build items and pre-development clarification gates.
+            </p>
+            <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>
+          </div>
+
+          <!-- Panel 3: Client Questions -->
+          <div role="tabpanel" id="panel-questions" aria-labelledby="tab-questions" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+            <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Prioritised questions to copy and send to your client before quoting or starting work.
+            </p>
+            <ol id="questions-list" class="flex flex-col gap-gutter-sm"></ol>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const SAMPLES = {
+        ecommerce: {
+          text: 'Build a modern e-commerce website quickly with payment integration.',
+          confirmed: [
+            { title: 'Website development', quote: 'website', note: 'Core web build explicitly requested.' },
+            { title: 'E-commerce functionality', quote: 'e-commerce', note: 'Storefront and shopping flow stated.' },
+            { title: 'Payment integration', quote: 'payment integration', note: 'Online checkout payment required.' }
+          ],
+          unclear: [
+            { title: '"Modern" — What design style?', quote: 'modern', note: 'Subjective aesthetic; needs visual references.' },
+            { title: '"Quickly" — What is the actual deadline?', quote: 'quickly', note: 'No target launch date or milestone given.' },
+            { title: '"Payment integration" — Which provider?', quote: 'payment integration', note: 'Gateway (Stripe, PayPal, Razorpay) unspecified.' }
+          ],
+          missing: [
+            { title: 'Number of pages', note: 'Home, product, cart, or informational pages not stated.' },
+            { title: 'Product catalogue requirements', note: 'SKU count, variants, and inventory rules missing.' },
+            { title: 'Content & product image responsibility', note: 'Unclear whether client or builder supplies assets.' },
+            { title: 'Hosting & deployment responsibility', note: 'Domain, hosting account, and maintenance unassigned.' }
+          ],
+          brief: [
+            { label: 'Project', value: 'E-commerce website', status: 'Confirmed', quote: 'e-commerce website' },
+            { label: 'Design', value: 'To be confirmed', status: 'Unclear', quote: 'modern' },
+            { label: 'Payment integration', value: 'Required; provider to be confirmed', status: 'Unclear', quote: 'payment integration' },
+            { label: 'Deadline', value: 'To be confirmed', status: 'Unclear', quote: 'quickly' },
+            { label: 'Pages & product catalogue', value: 'To be confirmed', status: 'Missing', quote: '' },
+            { label: 'Content & hosting ownership', value: 'To be confirmed', status: 'Missing', quote: '' }
+          ],
+          checklist: [
+            { text: 'Build core e-commerce website structure', tag: 'Confirmed', checked: false },
+            { text: 'Implement shopping cart & checkout flow', tag: 'Confirmed', checked: false },
+            { text: 'Integrate selected payment gateway', tag: 'Clarify provider', checked: false },
+            { text: 'Confirm target launch date & milestones', tag: 'Blocker', checked: false },
+            { text: 'Confirm design direction & 2–3 reference sites', tag: 'Blocker', checked: false },
+            { text: 'Confirm page count, SKU count & product variants', tag: 'Missing', checked: false },
+            { text: 'Assign product photography, copy & hosting setup', tag: 'Missing', checked: false }
+          ],
+          questions: [
+            { priority: 'High', question: 'What is the expected project deadline or target launch date?', reason: 'Client wrote "quickly" without a date.' },
+            { priority: 'High', question: 'How many pages and products are required in the initial launch?', reason: 'Page count and catalogue scope are missing.' },
+            { priority: 'High', question: 'Which payment gateway should be integrated (e.g., Stripe, PayPal, Razorpay)?', reason: 'Client requested "payment integration" without naming a provider.' },
+            { priority: 'Medium', question: 'What design style or reference websites match what you mean by "modern"?', reason: '"Modern" is subjective and needs visual alignment.' },
+            { priority: 'Medium', question: 'Who will provide product descriptions, images, domain, and hosting?', reason: 'Content and deployment responsibilities are unassigned.' }
+          ]
+        },
+        portfolio: {
+          text: 'Need a clean portfolio site for our architecture studio with a contact form and mobile support.',
+          confirmed: [
+            { title: 'Portfolio website', quote: 'portfolio site', note: 'Showcase format explicitly requested.' },
+            { title: 'Contact form', quote: 'contact form', note: 'Lead capture form explicitly stated.' },
+            { title: 'Responsive mobile support', quote: 'mobile support', note: 'Mobile viewport compatibility confirmed.' }
+          ],
+          unclear: [
+            { title: '"Clean" — Which layout & typography direction?', quote: 'clean', note: 'Minimalist aesthetic needs reference examples.' }
+          ],
+          missing: [
+            { title: 'Number of project case studies', note: 'Initial portfolio item count not specified.' },
+            { title: 'Project photography & copy ownership', note: 'Unclear if studio assets are ready.' },
+            { title: 'Target launch deadline', note: 'No timeline or milestone mentioned.' },
+            { title: 'Domain & hosting setup', note: 'Deployment environment not specified.' }
+          ],
+          brief: [
+            { label: 'Project', value: 'Architecture studio portfolio website', status: 'Confirmed', quote: 'portfolio site' },
+            { label: 'Core features', value: 'Contact form, mobile-responsive layout', status: 'Confirmed', quote: 'contact form' },
+            { label: 'Design', value: 'To be confirmed ("clean" style)', status: 'Unclear', quote: 'clean' },
+            { label: 'Deadline', value: 'To be confirmed', status: 'Missing', quote: '' },
+            { label: 'Case study count', value: 'To be confirmed', status: 'Missing', quote: '' },
+            { label: 'Assets & hosting', value: 'To be confirmed', status: 'Missing', quote: '' }
+          ],
+          checklist: [
+            { text: 'Design responsive portfolio & mobile layout', tag: 'Confirmed', checked: false },
+            { text: 'Build contact form with email notification', tag: 'Confirmed', checked: false },
+            { text: 'Confirm visual references for "clean" aesthetic', tag: 'Clarify', checked: false },
+            { text: 'Confirm number of case studies & pages', tag: 'Missing', checked: false },
+            { text: 'Collect studio photography, copy & launch date', tag: 'Missing', checked: false }
+          ],
+          questions: [
+            { priority: 'High', question: 'What is your target launch date for the portfolio?', reason: 'No deadline was mentioned in the request.' },
+            { priority: 'High', question: 'How many pages and architecture case studies should be included?', reason: 'Content volume determines build effort.' },
+            { priority: 'Medium', question: 'Can you share 2–3 websites that reflect the "clean" style you want?', reason: 'Clarifies subjective "clean" wording.' },
+            { priority: 'Medium', question: 'Are project photos and text copy ready, and who manages hosting?', reason: 'Asset readiness and hosting are unspecified.' }
+          ]
+        },
+        booking: {
+          text: 'Create a simple salon booking app with user accounts and reminders ASAP.',
+          confirmed: [
+            { title: 'Salon booking application', quote: 'salon booking app', note: 'Core appointment scheduling domain stated.' },
+            { title: 'User accounts', quote: 'user accounts', note: 'Authentication and user profiles requested.' },
+            { title: 'Appointment reminders', quote: 'reminders', note: 'Notification feature explicitly mentioned.' }
+          ],
+          unclear: [
+            { title: '"Simple" — Which booking rules apply?', quote: 'simple', note: 'Staff selection, time slots, or cancellations unclear.' },
+            { title: '"Reminders" — Email, SMS, or push?', quote: 'reminders', note: 'Delivery channel not specified.' },
+            { title: '"ASAP" — What is the exact deadline?', quote: 'ASAP', note: 'Urgency stated without a calendar date.' }
+          ],
+          missing: [
+            { title: 'Platform (iOS, Android, or web)', note: 'Target device/platform not specified.' },
+            { title: 'Online payment or pay-in-salon', note: 'Checkout requirement omitted.' },
+            { title: 'Admin/staff calendar dashboard', note: 'Salon management interface not mentioned.' }
+          ],
+          brief: [
+            { label: 'Project', value: 'Salon booking application', status: 'Confirmed', quote: 'salon booking app' },
+            { label: 'Accounts & reminders', value: 'User accounts required; reminder channel to be confirmed', status: 'Unclear', quote: 'reminders' },
+            { label: 'Scope complexity', value: 'To be confirmed ("simple")', status: 'Unclear', quote: 'simple' },
+            { label: 'Deadline', value: 'To be confirmed ("ASAP")', status: 'Unclear', quote: 'ASAP' },
+            { label: 'Target platform', value: 'To be confirmed (Web vs Mobile)', status: 'Missing', quote: '' },
+            { label: 'Payments & staff portal', value: 'To be confirmed', status: 'Missing', quote: '' }
+          ],
+          checklist: [
+            { text: 'Implement user registration & account login', tag: 'Confirmed', checked: false },
+            { text: 'Build salon appointment booking flow', tag: 'Confirmed', checked: false },
+            { text: 'Confirm target platform (Web, iOS, or Android)', tag: 'Blocker', checked: false },
+            { text: 'Confirm reminder channel (SMS, email, or push)', tag: 'Clarify', checked: false },
+            { text: 'Confirm exact launch date & staff dashboard needs', tag: 'Missing', checked: false }
+          ],
+          questions: [
+            { priority: 'High', question: 'Is this a web app, iOS/Android mobile app, or both?', reason: 'Platform choice was not specified.' },
+            { priority: 'High', question: 'What exact date does "ASAP" mean for launch?', reason: 'Client wrote "ASAP" without a date.' },
+            { priority: 'High', question: 'Should reminders be sent via SMS, email, or push notifications?', reason: 'Channel affects third-party costs and setup.' },
+            { priority: 'Medium', question: 'Do clients pay online when booking, and do staff need an admin calendar?', reason: 'Payments and staff management are missing.' }
+          ]
+        }
+      };
+
+      let currentData = JSON.parse(JSON.stringify(SAMPLES.ecommerce));
+      let isEditing = false;
+      let activeTab = 'brief';
+      let activeHighlightQuote = '';
+
+      const requestInput = document.getElementById('client-request-input');
+      const highlightedRequest = document.getElementById('highlighted-request');
+      const confirmedList = document.getElementById('confirmed-list');
+      const unclearList = document.getElementById('unclear-list');
+      const missingList = document.getElementById('missing-list');
+      const briefGrid = document.getElementById('brief-fields-grid');
+      const checklistContainer = document.getElementById('checklist-items');
+      const questionsList = document.getElementById('questions-list');
+      const toggleEditBtn = document.getElementById('toggle-edit-btn');
+      const editBtnLabel = document.getElementById('edit-btn-label');
+      const copyActiveBtn = document.getElementById('copy-active-btn');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const draftStatus = document.getElementById('draft-status');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function saveDraft() {
+        try {
+          localStorage.setItem('briefready_draft_v1', JSON.stringify({
+            text: requestInput.value,
+            data: currentData
+          }));
+        } catch (e) {}
+      }
+
+      function renderHighlightedText() {
+        const raw = requestInput.value.trim();
+        if (!raw) {
+          highlightedRequest.textContent = 'Paste a client request above to inspect phrase-level evidence.';
+          return;
+        }
+        let html = escapeHtml(raw);
+        if (activeHighlightQuote) {
+          const safeQuote = escapeHtml(activeHighlightQuote);
+          const regex = new RegExp('(' + safeQuote.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+          html = html.replace(regex, '<mark class="bg-dark-primary text-dark-on-primary px-1.5 py-0.5 rounded-sm font-semibold">$1</mark>');
+        } else {
+          currentData.confirmed.forEach(item => {
+            if (!item.quote) return;
+            const sq = escapeHtml(item.quote);
+            const r = new RegExp('(' + sq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+            html = html.replace(r, '<mark class="bg-dark-secondary-container text-dark-on-secondary-container px-1 rounded-sm">$1</mark>');
+          });
+          currentData.unclear.forEach(item => {
+            if (!item.quote) return;
+            const sq = escapeHtml(item.quote);
+            const r = new RegExp('(' + sq.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+            html = html.replace(r, '<mark class="bg-warning-container text-on-warning-container px-1 rounded-sm">$1</mark>');
+          });
+        }
+        highlightedRequest.innerHTML = '"' + html + '"';
+      }
+
+      function renderCounts() {
+        const c = currentData.confirmed.length;
+        const u = currentData.unclear.length;
+        const m = currentData.missing.length;
+        const total = Math.max(1, c + u + m);
+        const unresolved = u + m;
+
+        document.getElementById('count-confirmed').textContent = c;
+        document.getElementById('count-unclear').textContent = u;
+        document.getElementById('count-missing').textContent = m;
+        document.getElementById('col-count-confirmed').querySelector('span').textContent = c;
+        document.getElementById('col-count-unclear').querySelector('span').textContent = u;
+        document.getElementById('col-count-missing').querySelector('span').textContent = m;
+        document.getElementById('unresolved-pill').textContent = unresolved + ' decisions unresolved';
+        document.getElementById('scope-ratio').textContent = c + ' / ' + total + ' decided';
+        document.getElementById('bar-confirmed').style.width = ((c / total) * 100) + '%';
+        document.getElementById('bar-unclear').style.width = ((u / total) * 100) + '%';
+        document.getElementById('bar-missing').style.width = ((m / total) * 100) + '%';
+      }
+
+      function renderColumns() {
+        confirmedList.innerHTML = currentData.confirmed.map(item => `
+          <div role="button" tabindex="0" data-quote="${escapeHtml(item.quote)}"
+            data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            class="evidence-card rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-sm flex flex-col gap-1 hover:bg-dark-surface-container-lowest hover:border-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">${escapeHtml(item.title)}</h3>
+              <span class="material-symbols-outlined text-[16px] text-dark-secondary shrink-0 pt-0.5" aria-hidden="true">format_quote</span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-dark-secondary">Quote: "${escapeHtml(item.quote)}"</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(item.note)}</p>
+          </div>
+        `).join('');
+
+        unclearList.innerHTML = currentData.unclear.map(item => `
+          <div role="button" tabindex="0" data-quote="${escapeHtml(item.quote)}"
+            data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive"
+            class="evidence-card rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-sm flex flex-col gap-1 hover:bg-dark-surface-container-lowest hover:border-warning focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <div class="flex items-start justify-between gap-2">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">${escapeHtml(item.title)}</h3>
+              <span class="material-symbols-outlined text-[16px] text-dark-primary shrink-0 pt-0.5" aria-hidden="true">format_quote</span>
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-dark-primary">Quote: "${escapeHtml(item.quote)}"</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(item.note)}</p>
+          </div>
+        `).join('');
+
+        missingList.innerHTML = currentData.missing.map(item => `
+          <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-sm flex flex-col gap-1">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">${escapeHtml(item.title)}</h3>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-dark-error">To be confirmed</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(item.note)}</p>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('.evidence-card').forEach(card => {
+          card.addEventListener('click', () => {
+            const q = card.getAttribute('data-quote') || '';
+            activeHighlightQuote = activeHighlightQuote === q ? '' : q;
+            renderHighlightedText();
+          });
+        });
+      }
+
+      function renderBrief() {
+        briefGrid.innerHTML = currentData.brief.map((field, idx) => {
+          const badgeClass = field.status === 'Confirmed'
+            ? 'bg-dark-secondary-container text-dark-on-secondary-container'
+            : field.status === 'Unclear'
+              ? 'bg-warning-container text-on-warning-container'
+              : 'bg-dark-error-container text-dark-on-error-container';
+
+          const valueMarkup = isEditing
+            ? `<input type="text" data-brief-index="${idx}" value="${escapeHtml(field.value)}" class="brief-field-input w-full rounded bg-dark-surface-container-lowest border border-dark-primary px-3 py-1.5 font-body text-body-md text-dark-on-surface focus:outline-none focus:ring-1 focus:ring-dark-primary">`
+            : `<p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface">${escapeHtml(field.value)}</p>`;
+
+          return `
+            <div class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-dark-on-surface-variant">${escapeHtml(field.label)}</span>
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded-full font-label text-label-md ${badgeClass}">${escapeHtml(field.status)}</span>
+              </div>
+              ${valueMarkup}
+              ${field.quote ? `<span data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">Source: "${escapeHtml(field.quote)}"</span>` : ''}
+            </div>
+          `;
+        }).join('');
+
+        if (isEditing) {
+          document.querySelectorAll('.brief-field-input').forEach(input => {
+            input.addEventListener('input', (e) => {
+              const idx = Number(e.target.getAttribute('data-brief-index'));
+              currentData.brief[idx].value = e.target.value;
+              draftStatus.textContent = 'Edited locally';
+              saveDraft();
+            });
+          });
+        }
+      }
+
+      function renderChecklist() {
+        checklistContainer.innerHTML = currentData.checklist.map((item, idx) => `
+          <label class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-sm flex items-start gap-gutter-sm cursor-pointer hover:bg-dark-surface-container-lowest transition-colors duration-state-change">
+            <input type="checkbox" data-check-idx="${idx}" ${item.checked ? 'checked' : ''} class="mt-0.5 rounded border-dark-outline text-dark-primary focus:ring-dark-primary">
+            <div class="flex-1 flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface ${item.checked ? 'line-through opacity-60' : ''}">${escapeHtml(item.text)}</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2 py-0.5 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant shrink-0">${escapeHtml(item.tag)}</span>
+            </div>
+          </label>
+        `).join('');
+
+        checklistContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', (e) => {
+            const idx = Number(e.target.getAttribute('data-check-idx'));
+            currentData.checklist[idx].checked = e.target.checked;
+            saveDraft();
+            renderChecklist();
+          });
+        });
+      }
+
+      function renderQuestions() {
+        questionsList.innerHTML = currentData.questions.map((q, idx) => {
+          const prioClass = q.priority === 'High'
+            ? 'bg-dark-error-container text-dark-on-error-container'
+            : 'bg-warning-container text-on-warning-container';
+          return `
+            <li class="rounded-md bg-dark-surface-container-low border border-dark-outline-variant p-gutter-md flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">${idx + 1}. ${escapeHtml(q.question)}</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-on-surface-variant">${escapeHtml(q.reason)}</p>
+              </div>
+              <span data-design-text-token="label-md" class="font-label text-label-md px-2.5 py-0.5 rounded-full shrink-0 ${prioClass}">${escapeHtml(q.priority)} priority</span>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function analyzeCustomText(text) {
+        const lower = text.toLowerCase();
+        if (lower.includes('e-commerce') && lower.includes('payment integration')) {
+          return JSON.parse(JSON.stringify(SAMPLES.ecommerce));
+        }
+        const confirmed = [];
+        const unclear = [];
+        const missing = [];
+
+        const confirmedRules = [
+          { re: /\b(e-?commerce|store|shop)\b/i, title: 'E-commerce functionality', note: 'Online store requirement stated.' },
+          { re: /\b(website|web app|landing page|site)\b/i, title: 'Web development', note: 'Website deliverable stated.' },
+          { re: /\b(mobile app|ios|android)\b/i, title: 'Mobile application', note: 'Mobile app target mentioned.' },
+          { re: /\b(payment integration|checkout|stripe|paypal)\b/i, title: 'Payment integration', note: 'Payment processing requested.' },
+          { re: /\b(contact form|booking|dashboard|auth|login)\b/i, title: 'Core interactive feature', note: 'Specific feature named.' }
+        ];
+        confirmedRules.forEach(r => {
+          const m = text.match(r.re);
+          if (m) confirmed.push({ title: r.title, quote: m[0], note: r.note });
+        });
+        if (confirmed.length === 0) {
+          confirmed.push({ title: 'Project request received', quote: text.slice(0, 32), note: 'General build intent stated.' });
+        }
+
+        const unclearRules = [
+          { re: /\b(modern|clean|sleek|nice|simple)\b/i, title: 'Subjective style wording', note: 'Visual style or complexity needs references.' },
+          { re: /\b(quickly|asap|urgent|soon|fast)\b/i, title: 'Unclear deadline', note: 'Urgency stated without a calendar date.' }
+        ];
+        unclearRules.forEach(r => {
+          const m = text.match(r.re);
+          if (m) unclear.push({ title: '"' + m[0] + '" — Needs clarification', quote: m[0], note: r.note });
+        });
+
+        if (!/\b\d+\s*pages?\b/i.test(text)) missing.push({ title: 'Number of pages / screens', note: 'Exact page or screen count not specified.' });
+        if (!/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|\d{1,2}\/\d{1,2}|week|month)\b/i.test(text)) missing.push({ title: 'Target deadline', note: 'Concrete delivery date not provided.' });
+        missing.push({ title: 'Content & asset responsibility', note: 'Who supplies copy, images, and branding is unspecified.' });
+        missing.push({ title: 'Hosting & deployment ownership', note: 'Hosting account and post-launch support unassigned.' });
+
+        return {
+          text,
+          confirmed,
+          unclear,
+          missing,
+          brief: [
+            { label: 'Project scope', value: confirmed.map(c => c.title).join(', '), status: 'Confirmed', quote: confirmed[0].quote },
+            { label: 'Design direction', value: 'To be confirmed', status: unclear.length ? 'Unclear' : 'Missing', quote: unclear[0] ? unclear[0].quote : '' },
+            { label: 'Deadline', value: 'To be confirmed', status: 'Missing', quote: '' },
+            { label: 'Content & hosting', value: 'To be confirmed', status: 'Missing', quote: '' }
+          ],
+          checklist: [
+            ...confirmed.map(c => ({ text: 'Deliver ' + c.title.toLowerCase(), tag: 'Confirmed', checked: false })),
+            ...missing.map(m => ({ text: 'Confirm ' + m.title.toLowerCase(), tag: 'Missing', checked: false }))
+          ],
+          questions: [
+            { priority: 'High', question: 'What is the target launch date or deadline?', reason: 'No concrete calendar date provided.' },
+            { priority: 'High', question: 'How many pages or core screens are required?', reason: 'Scope size is not specified.' },
+            { priority: 'Medium', question: 'Who will provide copy, imagery, and hosting?', reason: 'Asset and deployment ownership is missing.' }
+          ]
+        };
+      }
+
+      function renderAll() {
+        renderHighlightedText();
+        renderCounts();
+        renderColumns();
+        renderBrief();
+        renderChecklist();
+        renderQuestions();
+      }
+
+      document.querySelectorAll('.output-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('aria-controls');
+          activeTab = targetId.replace('panel-', '');
+          document.querySelectorAll('.output-tab').forEach(t => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.setAttribute('tabindex', selected ? '0' : '-1');
+            if (selected) {
+              t.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+              t.classList.remove('text-light-on-surface-variant');
+            } else {
+              t.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+              t.classList.add('text-light-on-surface-variant');
+            }
+          });
+          ['panel-brief', 'panel-checklist', 'panel-questions'].forEach(pid => {
+            const el = document.getElementById(pid);
+            if (pid === targetId) el.removeAttribute('hidden');
+            else el.setAttribute('hidden', '');
+          });
+          copyBtnLabel.textContent = activeTab === 'brief' ? 'Copy brief' : activeTab === 'checklist' ? 'Copy checklist' : 'Copy questions';
+          toggleEditBtn.style.display = activeTab === 'brief' ? 'inline-flex' : 'none';
+        });
+      });
+
+      document.querySelectorAll('.sample-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-sample');
+          currentData = JSON.parse(JSON.stringify(SAMPLES[key]));
+          requestInput.value = currentData.text;
+          activeHighlightQuote = '';
+          isEditing = false;
+          editBtnLabel.textContent = 'Edit brief';
+          draftStatus.textContent = 'Sample loaded';
+          renderAll();
+          saveDraft();
+        });
+      });
+
+      document.getElementById('analyze-btn').addEventListener('click', () => {
+        const text = requestInput.value.trim();
+        if (!text) return;
+        currentData = analyzeCustomText(text);
+        activeHighlightQuote = '';
+        isEditing = false;
+        editBtnLabel.textContent = 'Edit brief';
+        draftStatus.textContent = 'Analyzed';
+        renderAll();
+        saveDraft();
+      });
+
+      toggleEditBtn.addEventListener('click', () => {
+        isEditing = !isEditing;
+        editBtnLabel.textContent = isEditing ? 'Done editing' : 'Edit brief';
+        renderBrief();
+      });
+
+      copyActiveBtn.addEventListener('click', () => {
+        let output = '';
+        if (activeTab === 'brief') {
+          output = 'PROJECT BRIEF (BriefReady)\n' + currentData.brief.map(b => `${b.label}: ${b.value}`).join('\n');
+        } else if (activeTab === 'checklist') {
+          output = 'DELIVERABLES CHECKLIST\n' + currentData.checklist.map(c => `[${c.checked ? 'x' : ' '}] ${c.text} (${c.tag})`).join('\n');
+        } else {
+          output = 'CLIENT CLARIFICATION QUESTIONS\n' + currentData.questions.map((q, i) => `${i + 1}. [${q.priority}] ${q.question}`).join('\n');
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(output).catch(() => {});
+        }
+        const prev = copyBtnLabel.textContent;
+        copyBtnLabel.textContent = 'Copied!';
+        setTimeout(() => { copyBtnLabel.textContent = prev; }, 1500);
+      });
+
+      renderAll();
+    })();
+  </script>
+
+</body></html>
